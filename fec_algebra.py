@@ -13,24 +13,23 @@ class CampoDeGalois:
 
     def __init__(self, orden_m: int, polinomio_primitivo: int):
         """
-        Constructor de la clase CampoDeGalois.
+        Constructor de la clase .
 
         Parámetros:
   
         orden_m : int
-            El orden 'm' del campo de Galois GF(2^m). Define el número de elementos del campo.
+            El orden 'm' del campo de Galois GF(2^m).
 
         polinomio_primitivo : int
-            Representación entera de los coeficientes del polinomio primitivo
         """
 
-        # Validación de que el orden sea un entero positivo mayor a cero
+        # Validación de que el orden sea un entero
         if not isinstance(orden_m, int):
             raise TypeError("El orden 'orden_m' debe ser un número entero.")
         if orden_m <= 0:
-            raise ValueError("El orden 'orden_m' debe ser un número entero strictly positivo.")
+            raise ValueError("El orden 'orden_m' debe ser un número entero estrictamente positivo.")
 
-        # Validación de que el polinomio primitivo sea un entero positivo
+        # Validación de que el polinomio primitivo sea  poisitivo
         if not isinstance(polinomio_primitivo, int):
             raise TypeError("El polinomio primitivo 'polinomio_primitivo' debe ser un número entero.")
         if polinomio_primitivo < 0:
@@ -40,7 +39,7 @@ class CampoDeGalois:
         self.orden_m = orden_m
         self.polinomio_primitivo = polinomio_primitivo
         
-        # Cantidad total de elementos en el campo finitos: 2^m
+        # Cantidad total de elementos en el campo 
         self.cantidad_elementos = 1 << orden_m
 
     def validar_elemento(self, elemento: int, nombre_parametro: str = "El elemento") -> int:
@@ -56,21 +55,21 @@ class CampoDeGalois:
     def suma(self, elemento_a: int, elemento_b: int) -> int:
         """
         Realiza la suma de dos elementos en el campo GF(2^m).
-        En campos de característica 2, la suma es la operación binaria XOR.
+        En campos de característica 2, la suma es la operación XOR.
         """
         # Validar que los elementos pertenezcan al rango del campo [0, 2^m - 1]
         
         self.validar_elemento(elemento_a, "El elemento A")
         self.validar_elemento(elemento_b, "El elemento B")
 
-        # La adición en campos binarios es un simple XOR bit a bit
+        # La adición en campos binarios es un XOR 
         resultado_suma = elemento_a ^ elemento_b
         return resultado_suma
 
     def producto(self, elemento_a: int, elemento_b: int) -> int:
         """
         Realiza la multiplicación de dos elementos en el campo GF(2^m).
-        aplicando reducción polinomial módulo el polinomio primitivo en cada desbordamiento.
+        aplicando reducción polinomial segun el polinomio primitivo.
         """
         # Validar que los elementos pertenezcan al rango del campo [0, 2^m - 1]
         self.validar_elemento(elemento_a, "El elemento A")
