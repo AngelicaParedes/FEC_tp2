@@ -343,7 +343,8 @@ def generar_vectores_prueba_rtl(matriz_G, matriz_B, campo):
 
     nombre_archivo = "vectores_prueba_rtl.txt"
     with open(nombre_archivo, "w") as f:
-        f.write("# formato: rx_24b_hex msg_12b_hex err_24b_hex corrected uncorrectable caso\n")
+        
+        f.write("# formato: palabra_recibida_24b_hex mensaje_12b_hex patron_error_corregido_24b_hex corregido no_corregible caso\n")
         for rx, msg, err, corr, uncorr, caso in vectores_salida:
             rx_hex = 0
             for b in rx:
